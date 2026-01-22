@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحدي السريع - لعبة الذاكرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .game-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #00ff9d;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+        
+        .game-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #a0a0ff;
+        }
+        
+        .game-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .screen {
+            display: none;
+            min-height: 400px;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .screen.active {
+            display: flex;
+        }
+        
+        #start-screen h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #00ff9d;
+        }
+        
+        #start-screen p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #00ff9d, #00b8ff);
+            color: #000;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 0;
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 157, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 8px 20px rgba(255, 65, 108, 0.6);
+        }
+        
+        .countdown-display {
+            font-size: 6rem;
+            font-weight: bold;
+            margin: 30px 0;
+            color: #00ff9d;
+            text-shadow: 0 0 20px rgba(0, 255, 157, 0.7);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quick-number-display {
+            font-size: 5rem;
+            font-weight: bold;
+            margin: 30px 0;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            letter-spacing: 10px;
+        }
+        
+        .input-display {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 30px 0;
+            color: #fff;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            letter-spacing: 5px;
+            padding: 0 20px;
+            transition: all 0.3s;
+        }
+        
+        .input-display.correct {
+            color: #00ff9d;
+            background: rgba(0, 255, 157, 0.1);
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+        
+        .input-display.wrong {
+            color: #ff416c;
+            background: rgba(255, 65, 108, 0.1);
+            text-shadow: 0 0 10px rgba(255, 65, 108, 0.5);
+        }
+        
+        .number-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .number-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            height: 70px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .number-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 15px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .delete-btn {
+            background: rgba(255, 65, 108, 0.9);
+            color: white;
+        }
+        
+        .submit-btn {
+            background: rgba(0, 255, 157, 0.9);
+            color: #000;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+        
+        .result-message {
+            font-size: 2rem;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .correct-answer {
+            color: #00ff9d;
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+        
+        .wrong-answer {
+            color: #ff416c;
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(255, 65, 108, 0.5);
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            color: #a0a0ff;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes celebrate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .celebrate {
+            animation: celebrate 0.5s ease-in-out 3;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s;
+        }
+        
+        .hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        @media (max-width: 600px) {
+            .game-title {
+                font-size: 2rem;
+            }
+            
+            .quick-number-display {
+                font-size: 3.5rem;
+                letter-spacing: 5px;
+            }
+            
+            .input-display {
+                font-size: 2.5rem;
+            }
+            
+            .number-btn {
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="game-title">التحدي السريع</h1>
+        <p class="game-subtitle">اختبر ذاكرتك البصرية في أسرع لعبة</p>
+        
+        <div class="game-card">
+            <!-- شاشة البداية -->
+            <div id="start-screen" class="screen active">
+                <h2>قواعد اللعبة</h2>
+                <p>
+                    1. سوف يظهر عداد تنازلي من 4 إلى 1<br>
+                    2. ثم سيظهر لك رقم مكون من 4 أرقام لمدة 0.2 ثانية فقط<br>
+                    3. حاول تذكر الرقم وأعد إدخاله باستخدام لوحة الأرقام<br>
+                    4. اضغط على زر "تأكيد" للتحقق من إجابتك<br>
+                    5. استخدم زر "حذف" لتصحيح آخر رقم أدخلته
+                </p>
+                <button id="start-btn" class="btn">
+                    <i class="fas fa-play"></i> ابدأ اللعبة
+                </button>
+            </div>
+            
+            <!-- شاشة العداد -->
+            <div id="countdown-screen" class="screen">
+                <h2>استعد!</h2>
+                <p>الرقم سوف يظهر بعد:</p>
+                <div id="countdown" class="countdown-display">4</div>
+            </div>
+            
+            <!-- شاشة عرض الرقم السريع -->
+            <div id="number-screen" class="screen">
+                <h2>تذكر الرقم!</h2>
+                <div id="quick-number" class="quick-number-display">1234</div>
+                <p>الآن أدخل الرقم الذي رأيته</p>
+            </div>
+            
+            <!-- شاشة الإدخال -->
+            <div id="input-screen" class="screen">
+                <h2>أدخل الرقم</h2>
+                <div id="user-input-display" class="input-display">____</div>
+                
+                <div class="number-pad">
+                    <!-- سيتم إنشاء الأزرار بالجافاسكريبت -->
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="delete-btn" class="action-btn delete-btn">
+                        <i class="fas fa-backspace"></i> حذف
+                    </button>
+                    <button id="submit-btn" class="action-btn submit-btn">
+                        <i class="fas fa-check"></i> تأكيد
+                    </button>
+                </div>
+            </div>
+            
+            <!-- شاشة النتيجة -->
+            <div id="result-screen" class="screen">
+                <div id="result-message" class="result-message"></div>
+                <div id="correct-number" class="correct-answer"></div>
+                <div id="user-answer" class="wrong-answer"></div>
+                
+                <div class="action-buttons">
+                    <button id="retry-btn" class="btn">
+                        <i class="fas fa-redo"></i> جرب مرة أخرى
+                    </button>
+                    <button id="home-btn" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> الرجوع للقائمة
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <p class="instructions">
+            تذكر: الأرقام عشوائية تماماً ومستحيل أن تتكرر بنفس التسلسل لأي شخص!
+        </p>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const screens = {
+            start: document.getElementById('start-screen'),
+            countdown: document.getElementById('countdown-screen'),
+            number: document.getElementById('number-screen'),
+            input: document.getElementById('input-screen'),
+            result: document.getElementById('result-screen')
+        };
+        
+        const startBtn = document.getElementById('start-btn');
+        const countdownDisplay = document.getElementById('countdown');
+        const quickNumberDisplay = document.getElementById('quick-number');
+        const userInputDisplay = document.getElementById('user-input-display');
+        const numberPad = document.querySelector('.number-pad');
+        const deleteBtn = document.getElementById('delete-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const resultMessage = document.getElementById('result-message');
+        const correctNumberDisplay = document.getElementById('correct-number');
+        const userAnswerDisplay = document.getElementById('user-answer');
+        const retryBtn = document.getElementById('retry-btn');
+        const homeBtn = document.getElementById('home-btn');
+        
+        // متغيرات اللعبة
+        let currentScreen = 'start';
+        let targetNumber = '';
+        let userInput = '';
+        let usedNumbers = new Set(); // لتخزين الأرقام المستخدمة لمنع التكرار
+        
+        // تهيئة لوحة الأرقام
+        function initNumberPad() {
+            numberPad.innerHTML = '';
+            
+            // إنشاء أزرار الأرقام من 1 إلى 9
+            for (let i = 1; i <= 9; i++) {
+                const button = document.createElement('button');
+                button.className = 'number-btn';
+                button.textContent = i;
+                button.addEventListener('click', () => addNumber(i));
+                numberPad.appendChild(button);
+            }
+            
+            // زر الصفر في النهاية
+            const zeroButton = document.createElement('button');
+            zeroButton.className = 'number-btn';
+            zeroButton.textContent = '0';
+            zeroButton.addEventListener('click', () => addNumber(0));
+            numberPad.appendChild(zeroButton);
+        }
+        
+        // تبديل الشاشات
+        function switchScreen(screenName) {
+            // إخفاء جميع الشاشات
+            Object.values(screens).forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // إظهار الشاشة المطلوبة
+            screens[screenName].classList.add('active');
+            screens[screenName].classList.add('fade-in');
+            
+            currentScreen = screenName;
+            
+            // إزالة كلاس fade-in بعد انتهاء الأنيميشن
+            setTimeout(() => {
+                screens[screenName].classList.remove('fade-in');
+            }, 500);
+        }
+        
+        // بدء اللعبة
+        startBtn.addEventListener('click', startGame);
+        
+        function startGame() {
+            userInput = '';
+            userInputDisplay.textContent = '____';
+            userInputDisplay.className = 'input-display';
+            
+            // توليد رقم عشوائي فريد من 4 أرقام
+            generateUniqueNumber();
+            
+            // الانتقال إلى شاشة العداد
+            switchScreen('countdown');
+            
+            // بدء العداد التنازلي
+            startCountdown();
+        }
+        
+        // توليد رقم فريد من 4 أرقام
+        function generateUniqueNumber() {
+            let newNumber;
+            do {
+                newNumber = '';
+                for (let i = 0; i < 4; i++) {
+                    newNumber += Math.floor(Math.random() * 10);
+                }
+            } while (usedNumbers.has(newNumber));
+            
+            usedNumbers.add(newNumber);
+            targetNumber = newNumber;
+            
+            // إذا أصبحت مجموعة الأرقام كبيرة جدًا، نمسح بعضها
+            if (usedNumbers.size > 1000) {
+                usedNumbers.clear();
+                usedNumbers.add(newNumber);
+            }
+            
+            console.log("الرقم المستهدف (للتجربة فقط):", targetNumber);
+        }
+        
+        // بدء العداد التنازلي
+        function startCountdown() {
+            let count = 4;
+            countdownDisplay.textContent = count;
+            
+            const countdownInterval = setInterval(() => {
+                count--;
+                
+                if (count > 0) {
+                    countdownDisplay.textContent = count;
+                } else {
+                    clearInterval(countdownInterval);
+                    // الانتقال إلى شاشة عرض الرقم
+                    switchScreen('number');
+                    showQuickNumber();
+                }
+            }, 1000);
+        }
+        
+        // عرض الرقم السريع
+        function showQuickNumber() {
+            quickNumberDisplay.textContent = targetNumber;
+            
+            // إخفاء الرقم بعد 0.2 ثانية
+            setTimeout(() => {
+                quickNumberDisplay.textContent = '????';
+                
+                // الانتقال إلى شاشة الإدخال بعد نصف ثانية
+                setTimeout(() => {
+                    switchScreen('input');
+                }, 500);
+            }, 200);
+        }
+        
+        // إضافة رقم إلى إدخال المستخدم
+        function addNumber(num) {
+            if (userInput.length < 4) {
+                userInput += num;
+                updateInputDisplay();
+            }
+        }
+        
+        // تحديث عرض الإدخال
+        function updateInputDisplay() {
+            let displayText = '';
+            
+            for (let i = 0; i < 4; i++) {
+                if (i < userInput.length) {
+                    displayText += userInput[i];
+                } else {
+                    displayText += '_';
+                }
+            }
+            
+            userInputDisplay.textContent = displayText;
+        }
+        
+        // حذف آخر رقم
+        deleteBtn.addEventListener('click', () => {
+            if (userInput.length > 0) {
+                userInput = userInput.slice(0, -1);
+                updateInputDisplay();
+            }
+        });
+        
+        // تأكيد الإجابة
+        submitBtn.addEventListener('click', checkAnswer);
+        
+        // التحقق من الإجابة
+        function checkAnswer() {
+            if (userInput.length !== 4) {
+                alert('الرجاء إدخال 4 أرقام!');
+                return;
+            }
+            
+            // الانتقال إلى شاشة النتيجة
+            switchScreen('result');
+            
+            if (userInput === targetNumber) {
+                // الإجابة صحيحة
+                resultMessage.textContent = '🎉 أحسنت! إجابة صحيحة 🎉';
+                resultMessage.style.color = '#00ff9d';
+                correctNumberDisplay.textContent = `الرقم: ${targetNumber}`;
+                userAnswerDisplay.textContent = '';
+                
+                // إضافة أنيميشن الاحتفال
+                resultMessage.classList.add('celebrate');
+                
+                // إزالة الأنيميشن بعد انتهائها
+                setTimeout(() => {
+                    resultMessage.classList.remove('celebrate');
+                }, 1500);
+            } else {
+                // الإجابة خاطئة
+                resultMessage.textContent = '❌ للأسف إجابة خاطئة ❌';
+                resultMessage.style.color = '#ff416c';
+                correctNumberDisplay.textContent = `الرقم الصحيح: ${targetNumber}`;
+                userAnswerDisplay.textContent = `إجابتك: ${userInput}`;
+                
+                // إضافة أنيميشن الاهتزاز
+                resultMessage.classList.add('shake');
+                
+                // إزالة الأنيميشن بعد انتهائها
+                setTimeout(() => {
+                    resultMessage.classList.remove('shake');
+                }, 500);
+            }
+        }
+        
+        // إعادة المحاولة
+        retryBtn.addEventListener('click', startGame);
+        
+        // العودة للقائمة الرئيسية
+        homeBtn.addEventListener('click', () => {
+            switchScreen('start');
+        });
+        
+        // تهيئة اللعبة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            initNumberPad();
+            
+            // دعم الإدخال من لوحة المفاتيح
+            document.addEventListener('keydown', (e) => {
+                if (currentScreen === 'input') {
+                    if (e.key >= '0' && e.key <= '9') {
+                        addNumber(parseInt(e.key));
+                    } else if (e.key === 'Backspace') {
+                        userInput = userInput.slice(0, -1);
+                        updateInputDisplay();
+                    } else if (e.key === 'Enter') {
+                        checkAnswer();
+                    }
+                } else if (currentScreen === 'start' && e.key === 'Enter') {
+                    startGame();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
