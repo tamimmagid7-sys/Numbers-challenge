@@ -25,7 +25,7 @@
         
         .container {
             width: 100%;
-            max-width: 500px;
+            max-width: 600px;
             text-align: center;
         }
         
@@ -75,6 +75,90 @@
             color: #ccc;
         }
         
+        .stats-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            text-align: center;
+            margin: 10px;
+            min-width: 120px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00ff9d;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #a0a0ff;
+            margin-top: 5px;
+        }
+        
+        .difficulty-selector {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .difficulty-title {
+            color: #00ff9d;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .difficulty-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .difficulty-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            font-weight: bold;
+            min-width: 120px;
+        }
+        
+        .difficulty-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .difficulty-btn.active {
+            background: linear-gradient(to right, #00ff9d, #00b8ff);
+            color: #000;
+            border-color: #00ff9d;
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.4);
+        }
+        
+        .difficulty-btn .time {
+            display: block;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .difficulty-btn .label {
+            font-size: 1rem;
+        }
+        
         .btn {
             background: linear-gradient(to right, #00ff9d, #00b8ff);
             color: #000;
@@ -105,6 +189,12 @@
         
         .btn-secondary:hover {
             box-shadow: 0 8px 20px rgba(255, 65, 108, 0.6);
+        }
+        
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 1rem;
+            margin: 5px;
         }
         
         .countdown-display {
@@ -253,6 +343,107 @@
             line-height: 1.5;
         }
         
+        .leaderboard {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: right;
+        }
+        
+        .leaderboard h3 {
+            color: #00ff9d;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 255, 157, 0.3);
+            padding-bottom: 10px;
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .leaderboard-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-5px);
+        }
+        
+        .leaderboard-rank {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .leaderboard-score {
+            color: #00ff9d;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .leaderboard-date {
+            color: #a0a0ff;
+            font-size: 0.9rem;
+        }
+        
+        .leaderboard-difficulty {
+            color: #ffd700;
+            font-size: 0.8rem;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        
+        .reset-btn {
+            background: rgba(255, 65, 108, 0.2);
+            color: #ff416c;
+            border: 1px solid rgba(255, 65, 108, 0.5);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .reset-btn:hover {
+            background: rgba(255, 65, 108, 0.4);
+        }
+        
+        .current-settings {
+            background: rgba(0, 255, 157, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 5px solid #00ff9d;
+        }
+        
+        .settings-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .setting-item {
+            text-align: center;
+            margin: 5px 10px;
+        }
+        
+        .setting-value {
+            color: #00ff9d;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .setting-label {
+            color: #a0a0ff;
+            font-size: 0.9rem;
+        }
+        
         .fade-in {
             animation: fadeIn 0.5s;
         }
@@ -282,11 +473,6 @@
             animation: shake 0.5s;
         }
         
-        .hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-        
         @media (max-width: 600px) {
             .game-title {
                 font-size: 2rem;
@@ -305,6 +491,23 @@
                 height: 60px;
                 font-size: 1.5rem;
             }
+            
+            .stat-box {
+                min-width: 100px;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+            
+            .difficulty-btn {
+                min-width: 100px;
+                padding: 12px 20px;
+            }
+            
+            .difficulty-btn .time {
+                font-size: 1.5rem;
+            }
         }
     </style>
 </head>
@@ -319,11 +522,72 @@
                 <h2>قواعد اللعبة</h2>
                 <p>
                     1. سوف يظهر عداد تنازلي من 4 إلى 1<br>
-                    2. ثم سيظهر لك رقم مكون من 4 أرقام لمدة 0.2 ثانية فقط<br>
+                    2. ثم سيظهر لك رقم مكون من 4 أرقام لمدة <span id="selected-time-display">0.3</span> ثانية فقط<br>
                     3. حاول تذكر الرقم وأعد إدخاله باستخدام لوحة الأرقام<br>
                     4. اضغط على زر "تأكيد" للتحقق من إجابتك<br>
                     5. استخدم زر "حذف" لتصحيح آخر رقم أدخلته
                 </p>
+                
+                <div class="difficulty-selector">
+                    <div class="difficulty-title">
+                        <i class="fas fa-clock"></i> اختر وقت عرض الرقم:
+                    </div>
+                    <div class="difficulty-options">
+                        <button class="difficulty-btn" data-time="200">
+                            <span class="time">0.2</span>
+                            <span class="label">سريع جداً</span>
+                        </button>
+                        <button class="difficulty-btn active" data-time="300">
+                            <span class="time">0.3</span>
+                            <span class="label">متوسط</span>
+                        </button>
+                        <button class="difficulty-btn" data-time="400">
+                            <span class="time">0.4</span>
+                            <span class="label">سهل</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="current-settings">
+                    <div class="settings-info">
+                        <div class="setting-item">
+                            <div class="setting-value" id="current-time-display">0.3</div>
+                            <div class="setting-label">ثانية</div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-value" id="current-difficulty">متوسط</div>
+                            <div class="setting-label">الصعوبة</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-value" id="total-games">0</div>
+                        <div class="stat-label">عدد المحاولات</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="correct-answers">0</div>
+                        <div class="stat-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="wrong-answers">0</div>
+                        <div class="stat-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="success-rate">0%</div>
+                        <div class="stat-label">نسبة النجاح</div>
+                    </div>
+                </div>
+                
+                <div class="leaderboard">
+                    <h3><i class="fas fa-trophy"></i> أفضل 5 نتائج</h3>
+                    <div id="leaderboard-list"></div>
+                    <button id="reset-stats-btn" class="reset-btn">
+                        <i class="fas fa-trash-alt"></i> إعادة تعيين النتائج
+                    </button>
+                </div>
+                
                 <button id="start-btn" class="btn">
                     <i class="fas fa-play"></i> ابدأ اللعبة
                 </button>
@@ -334,6 +598,18 @@
                 <h2>استعد!</h2>
                 <p>الرقم سوف يظهر بعد:</p>
                 <div id="countdown" class="countdown-display">4</div>
+                <div class="current-settings">
+                    <div class="settings-info">
+                        <div class="setting-item">
+                            <div class="setting-value" id="countdown-time-display">0.3</div>
+                            <div class="setting-label">وقت العرض</div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-value" id="countdown-difficulty">متوسط</div>
+                            <div class="setting-label">الصعوبة</div>
+                        </div>
+                    </div>
+                </div>
             </div>
             
             <!-- شاشة عرض الرقم السريع -->
@@ -341,6 +617,14 @@
                 <h2>تذكر الرقم!</h2>
                 <div id="quick-number" class="quick-number-display">1234</div>
                 <p>الآن أدخل الرقم الذي رأيته</p>
+                <div class="current-settings">
+                    <div class="settings-info">
+                        <div class="setting-item">
+                            <div class="setting-value" id="number-time-display">0.3</div>
+                            <div class="setting-label">وقت العرض</div>
+                        </div>
+                    </div>
+                </div>
             </div>
             
             <!-- شاشة الإدخال -->
@@ -367,6 +651,38 @@
                 <div id="result-message" class="result-message"></div>
                 <div id="correct-number" class="correct-answer"></div>
                 <div id="user-answer" class="wrong-answer"></div>
+                
+                <div class="current-settings">
+                    <div class="settings-info">
+                        <div class="setting-item">
+                            <div class="setting-value" id="result-time-display">0.3</div>
+                            <div class="setting-label">وقت العرض</div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-value" id="result-difficulty">متوسط</div>
+                            <div class="setting-label">الصعوبة</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-value" id="result-total-games">0</div>
+                        <div class="stat-label">عدد المحاولات</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="result-correct-answers">0</div>
+                        <div class="stat-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="result-wrong-answers">0</div>
+                        <div class="stat-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="result-success-rate">0%</div>
+                        <div class="stat-label">نسبة النجاح</div>
+                    </div>
+                </div>
                 
                 <div class="action-buttons">
                     <button id="retry-btn" class="btn">
@@ -406,12 +722,205 @@
         const userAnswerDisplay = document.getElementById('user-answer');
         const retryBtn = document.getElementById('retry-btn');
         const homeBtn = document.getElementById('home-btn');
+        const resetStatsBtn = document.getElementById('reset-stats-btn');
+        const leaderboardList = document.getElementById('leaderboard-list');
+        
+        // عناصر الإحصائيات
+        const totalGamesElement = document.getElementById('total-games');
+        const correctAnswersElement = document.getElementById('correct-answers');
+        const wrongAnswersElement = document.getElementById('wrong-answers');
+        const successRateElement = document.getElementById('success-rate');
+        
+        const resultTotalGamesElement = document.getElementById('result-total-games');
+        const resultCorrectAnswersElement = document.getElementById('result-correct-answers');
+        const resultWrongAnswersElement = document.getElementById('result-wrong-answers');
+        const resultSuccessRateElement = document.getElementById('result-success-rate');
+        
+        // عناصر وقت العرض
+        const selectedTimeDisplay = document.getElementById('selected-time-display');
+        const currentTimeDisplay = document.getElementById('current-time-display');
+        const currentDifficultyElement = document.getElementById('current-difficulty');
+        const countdownTimeDisplay = document.getElementById('countdown-time-display');
+        const countdownDifficultyElement = document.getElementById('countdown-difficulty');
+        const numberTimeDisplay = document.getElementById('number-time-display');
+        const resultTimeDisplay = document.getElementById('result-time-display');
+        const resultDifficultyElement = document.getElementById('result-difficulty');
+        
+        // أزرار اختيار الوقت
+        const difficultyButtons = document.querySelectorAll('.difficulty-btn');
         
         // متغيرات اللعبة
         let currentScreen = 'start';
         let targetNumber = '';
         let userInput = '';
         let usedNumbers = new Set(); // لتخزين الأرقام المستخدمة لمنع التكرار
+        let displayTime = 300; // الوقت الافتراضي 0.3 ثانية (300 ميلي ثانية)
+        let currentDifficulty = 'متوسط'; // الصعوبة الافتراضية
+        
+        // بيانات اللعبة المحفوظة
+        let gameStats = {
+            totalGames: 0,
+            correctAnswers: 0,
+            wrongAnswers: 0,
+            bestScores: [] // تخزين أفضل 5 نتائج
+        };
+        
+        // تهيئة اللعبة عند تحميل الصفحة
+        function initGame() {
+            loadGameStats();
+            initNumberPad();
+            setupDifficultyButtons();
+            updateStatsDisplay();
+            updateLeaderboard();
+            updateTimeDisplays();
+            
+            // دعم الإدخال من لوحة المفاتيح
+            document.addEventListener('keydown', handleKeyPress);
+            
+            // أحداث الأزرار
+            startBtn.addEventListener('click', startGame);
+            deleteBtn.addEventListener('click', deleteLastNumber);
+            submitBtn.addEventListener('click', checkAnswer);
+            retryBtn.addEventListener('click', startGame);
+            homeBtn.addEventListener('click', goToHome);
+            resetStatsBtn.addEventListener('click', resetGameStats);
+        }
+        
+        // إعداد أزرار اختيار وقت العرض
+        function setupDifficultyButtons() {
+            difficultyButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // إزالة النشاط من جميع الأزرار
+                    difficultyButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // إضافة النشاط للزر المحدد
+                    button.classList.add('active');
+                    
+                    // تحديث وقت العرض
+                    displayTime = parseInt(button.dataset.time);
+                    
+                    // تحديث الصعوبة
+                    const timeLabel = button.querySelector('.time').textContent;
+                    if (timeLabel === '0.2') {
+                        currentDifficulty = 'صعب';
+                    } else if (timeLabel === '0.3') {
+                        currentDifficulty = 'متوسط';
+                    } else {
+                        currentDifficulty = 'سهل';
+                    }
+                    
+                    // تحديث العرض
+                    updateTimeDisplays();
+                });
+            });
+        }
+        
+        // تحديث عرض وقت العرض في جميع الشاشات
+        function updateTimeDisplays() {
+            const timeInSeconds = (displayTime / 1000).toFixed(1);
+            
+            selectedTimeDisplay.textContent = timeInSeconds;
+            currentTimeDisplay.textContent = timeInSeconds;
+            countdownTimeDisplay.textContent = timeInSeconds;
+            numberTimeDisplay.textContent = timeInSeconds;
+            resultTimeDisplay.textContent = timeInSeconds;
+            
+            currentDifficultyElement.textContent = currentDifficulty;
+            countdownDifficultyElement.textContent = currentDifficulty;
+            resultDifficultyElement.textContent = currentDifficulty;
+        }
+        
+        // تحميل بيانات اللعبة من localStorage
+        function loadGameStats() {
+            const savedStats = localStorage.getItem('fastChallengeStats');
+            if (savedStats) {
+                gameStats = JSON.parse(savedStats);
+            }
+        }
+        
+        // حفظ بيانات اللعبة في localStorage
+        function saveGameStats() {
+            localStorage.setItem('fastChallengeStats', JSON.stringify(gameStats));
+        }
+        
+        // تحديث عرض الإحصائيات
+        function updateStatsDisplay() {
+            totalGamesElement.textContent = gameStats.totalGames;
+            correctAnswersElement.textContent = gameStats.correctAnswers;
+            wrongAnswersElement.textContent = gameStats.wrongAnswers;
+            
+            // حساب نسبة النجاح
+            const successRate = gameStats.totalGames > 0 
+                ? Math.round((gameStats.correctAnswers / gameStats.totalGames) * 100)
+                : 0;
+            successRateElement.textContent = `${successRate}%`;
+            
+            // تحديث الإحصائيات في شاشة النتيجة أيضًا
+            resultTotalGamesElement.textContent = gameStats.totalGames;
+            resultCorrectAnswersElement.textContent = gameStats.correctAnswers;
+            resultWrongAnswersElement.textContent = gameStats.wrongAnswers;
+            resultSuccessRateElement.textContent = `${successRate}%`;
+        }
+        
+        // تحديث لوحة المتصدرين
+        function updateLeaderboard() {
+            leaderboardList.innerHTML = '';
+            
+            if (gameStats.bestScores.length === 0) {
+                leaderboardList.innerHTML = '<p style="color: #a0a0ff; text-align: center;">لا توجد نتائج سابقة</p>';
+                return;
+            }
+            
+            // عرض أفضل 5 نتائج
+            gameStats.bestScores.slice(0, 5).forEach((score, index) => {
+                const leaderboardItem = document.createElement('div');
+                leaderboardItem.className = 'leaderboard-item';
+                
+                const rank = document.createElement('span');
+                rank.className = 'leaderboard-rank';
+                rank.textContent = `#${index + 1}`;
+                
+                const scoreValue = document.createElement('span');
+                scoreValue.className = 'leaderboard-score';
+                scoreValue.textContent = `${score.score}%`;
+                
+                const difficulty = document.createElement('span');
+                difficulty.className = 'leaderboard-difficulty';
+                difficulty.textContent = score.difficulty || 'متوسط';
+                
+                const date = document.createElement('span');
+                date.className = 'leaderboard-date';
+                date.textContent = formatDate(score.date);
+                
+                leaderboardItem.appendChild(rank);
+                leaderboardItem.appendChild(scoreValue);
+                leaderboardItem.appendChild(difficulty);
+                leaderboardItem.appendChild(date);
+                
+                leaderboardList.appendChild(leaderboardItem);
+            });
+        }
+        
+        // تنسيق التاريخ
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`;
+        }
+        
+        // إعادة تعيين الإحصائيات
+        function resetGameStats() {
+            if (confirm('هل أنت متأكد من أنك تريد إعادة تعيين جميع النتائج؟')) {
+                gameStats = {
+                    totalGames: 0,
+                    correctAnswers: 0,
+                    wrongAnswers: 0,
+                    bestScores: []
+                };
+                saveGameStats();
+                updateStatsDisplay();
+                updateLeaderboard();
+            }
+        }
         
         // تهيئة لوحة الأرقام
         function initNumberPad() {
@@ -454,12 +963,13 @@
         }
         
         // بدء اللعبة
-        startBtn.addEventListener('click', startGame);
-        
         function startGame() {
             userInput = '';
             userInputDisplay.textContent = '____';
             userInputDisplay.className = 'input-display';
+            
+            // تحديث وقت العرض في شاشة العداد
+            updateTimeDisplays();
             
             // توليد رقم عشوائي فريد من 4 أرقام
             generateUniqueNumber();
@@ -489,8 +999,6 @@
                 usedNumbers.clear();
                 usedNumbers.add(newNumber);
             }
-            
-            console.log("الرقم المستهدف (للتجربة فقط):", targetNumber);
         }
         
         // بدء العداد التنازلي
@@ -516,7 +1024,7 @@
         function showQuickNumber() {
             quickNumberDisplay.textContent = targetNumber;
             
-            // إخفاء الرقم بعد 0.2 ثانية
+            // إخفاء الرقم بعد الوقت المحدد من قبل اللاعب
             setTimeout(() => {
                 quickNumberDisplay.textContent = '????';
                 
@@ -524,7 +1032,7 @@
                 setTimeout(() => {
                     switchScreen('input');
                 }, 500);
-            }, 200);
+            }, displayTime); // استخدام الوقت المحدد من قبل اللاعب
         }
         
         // إضافة رقم إلى إدخال المستخدم
@@ -551,15 +1059,12 @@
         }
         
         // حذف آخر رقم
-        deleteBtn.addEventListener('click', () => {
+        function deleteLastNumber() {
             if (userInput.length > 0) {
                 userInput = userInput.slice(0, -1);
                 updateInputDisplay();
             }
-        });
-        
-        // تأكيد الإجابة
-        submitBtn.addEventListener('click', checkAnswer);
+        }
         
         // التحقق من الإجابة
         function checkAnswer() {
@@ -568,10 +1073,47 @@
                 return;
             }
             
+            // تحديث إحصائيات اللعبة
+            gameStats.totalGames++;
+            const isCorrect = userInput === targetNumber;
+            
+            if (isCorrect) {
+                gameStats.correctAnswers++;
+            } else {
+                gameStats.wrongAnswers++;
+            }
+            
+            // حفظ النتائج في أفضل النتائج إذا كانت نسبة نجاح جيدة
+            const successRate = Math.round((gameStats.correctAnswers / gameStats.totalGames) * 100);
+            if (gameStats.totalGames >= 3) { // على الأقل 3 محاولات
+                const newScore = {
+                    score: successRate,
+                    difficulty: currentDifficulty,
+                    time: displayTime,
+                    date: new Date().toISOString()
+                };
+                
+                // إضافة النتيجة إلى القائمة
+                gameStats.bestScores.push(newScore);
+                
+                // ترتيب النتائج من الأعلى إلى الأقل
+                gameStats.bestScores.sort((a, b) => b.score - a.score);
+                
+                // الاحتفاظ بأفضل 10 نتائج فقط
+                if (gameStats.bestScores.length > 10) {
+                    gameStats.bestScores = gameStats.bestScores.slice(0, 10);
+                }
+            }
+            
+            // حفظ الإحصائيات
+            saveGameStats();
+            updateStatsDisplay();
+            updateLeaderboard();
+            
             // الانتقال إلى شاشة النتيجة
             switchScreen('result');
             
-            if (userInput === targetNumber) {
+            if (isCorrect) {
                 // الإجابة صحيحة
                 resultMessage.textContent = '🎉 أحسنت! إجابة صحيحة 🎉';
                 resultMessage.style.color = '#00ff9d';
@@ -602,34 +1144,28 @@
             }
         }
         
-        // إعادة المحاولة
-        retryBtn.addEventListener('click', startGame);
-        
         // العودة للقائمة الرئيسية
-        homeBtn.addEventListener('click', () => {
+        function goToHome() {
             switchScreen('start');
-        });
+        }
         
-        // تهيئة اللعبة عند تحميل الصفحة
-        window.addEventListener('DOMContentLoaded', () => {
-            initNumberPad();
-            
-            // دعم الإدخال من لوحة المفاتيح
-            document.addEventListener('keydown', (e) => {
-                if (currentScreen === 'input') {
-                    if (e.key >= '0' && e.key <= '9') {
-                        addNumber(parseInt(e.key));
-                    } else if (e.key === 'Backspace') {
-                        userInput = userInput.slice(0, -1);
-                        updateInputDisplay();
-                    } else if (e.key === 'Enter') {
-                        checkAnswer();
-                    }
-                } else if (currentScreen === 'start' && e.key === 'Enter') {
-                    startGame();
+        // التعامل مع ضغطات لوحة المفاتيح
+        function handleKeyPress(e) {
+            if (currentScreen === 'input') {
+                if (e.key >= '0' && e.key <= '9') {
+                    addNumber(parseInt(e.key));
+                } else if (e.key === 'Backspace') {
+                    deleteLastNumber();
+                } else if (e.key === 'Enter') {
+                    checkAnswer();
                 }
-            });
-        });
+            } else if (currentScreen === 'start' && e.key === 'Enter') {
+                startGame();
+            }
+        }
+        
+        // بدء اللعبة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', initGame);
     </script>
 </body>
 </html>
